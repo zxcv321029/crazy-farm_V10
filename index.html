@@ -19,10 +19,12 @@
             --border-grid    : 1px solid #e2e8f0;           /* 主邊框線顏色 */ 
             --accent-blue    : #475569;                     /* 強調色 */
 
-            --color-type-pu  : #000000;                     /* 普 */
             --color-type-yi  : #00b050;                     /* 異 */
             --color-type-huan: #00b0f0;                     /* 幻 */
             --color-type-ju  : #ff0000;                     /* 巨 */
+            --color-type-pu  : #000000;                     /* 普 */
+            --color-type-yin : #71717a;                     /* 銀 */
+            --color-type-jin : #eab308;                     /* 金 */
             --color-type-jing: #2563eb;                     /* 晶 */
             --color-type-liu : #a855f7;                     /* 流 */
             --color-type-xing: #ed7d31;                     /* 星 */
@@ -137,20 +139,24 @@
         }
 
         /* 各作物型態：字體配色 */
-        [data-type="普"] { color: var(--color-type-pu);   }
         [data-type="異"] { color: var(--color-type-yi);   }
         [data-type="幻"] { color: var(--color-type-huan); }
         [data-type="巨"] { color: var(--color-type-ju);   }
+        [data-type="普"] { color: var(--color-type-pu);   }
+        [data-type="銀"] { color: var(--color-type-yin);  }
+        [data-type="金"] { color: var(--color-type-jin);  }
         [data-type="晶"] { color: var(--color-type-jing); }
         [data-type="流"] { color: var(--color-type-liu);  }
         [data-type="星"] { color: var(--color-type-xing); }
         [data-type="清"] { color: var(--color-type-ju);   }
 
         /* 各作物型態：點擊時的配色 */
-        .c-type-btn[data-type="普"].c-active { background-color : #f1f5f9; border-color : #94a3b8; }   
         .c-type-btn[data-type="異"].c-active { background-color : #e6f7ed; border-color : #00b050; }
         .c-type-btn[data-type="幻"].c-active { background-color : #e6fafe; border-color : #00b0f0; }
         .c-type-btn[data-type="巨"].c-active { background-color : #fef2f2; border-color : #ff0000; }
+        .c-type-btn[data-type="普"].c-active { background-color : #f1f5f9; border-color : #94a3b8; }
+        .c-type-btn[data-type="銀"].c-active { background-color : #f4f4f5; border-color : #a1a1aa; }
+        .c-type-btn[data-type="金"].c-active { background-color : #fefce8; border-color : #eab308; }
         .c-type-btn[data-type="晶"].c-active { background-color : #eff6ff; border-color : #2563eb; }
         .c-type-btn[data-type="流"].c-active { background : linear-gradient(135deg, #e0f2fe, #f3e8ff, #ffedd5); border-color: #a855f7 }
         .c-type-btn[data-type="星"].c-active { background : linear-gradient(135deg, #bae6fd, #ecf5fa, #6294f1); border-color: #ed7d31 }
@@ -471,23 +477,23 @@
             font-weight: bold !important;                      /* 強制粗體 */
         }
 
-        .c-stats-table tr.c-highlighted-row {                    /* 滑鼠懸停互動高亮列 */
-            z-index         : 5;                                 /* 提升層級 */
-            background-color: #ffedd5;                         /* 亮橘背景 */
-            outline         : 2px solid #f97316;               /* 外圍橘色粗邊框 */
+        .c-stats-table tr.c-highlighted-row {                  /* 滑鼠懸停互動高亮列 */
+            z-index         : 5;                               /* 提升層級 */
+            background-color: #ffedd5;                       /* 亮橘背景 */
+            outline         : 2px solid #f97316;             /* 外圍橘色粗邊框 */
         }
 
-        .c-cat-row-error {                                       /* 錯誤系列標題與小計列 (警示度提升) */
-            padding-left: 6px !important;                        /* 左側內距 */
-            background  : #f87171 !important;                  /* 警示背景 */
-            color       : #ffffff !important;                  /* 白色文字 */
-            font-weight : bold !important;                       /* 強制粗體 */
-            text-align  : left !important;                       /* 靠左對齊 */
+        .c-cat-row-error {                                     /* 錯誤系列標題與小計列 (警示度提升) */
+            padding-left: 6px !important;                      /* 左側內距 */
+            background  : #f87171 !important;                /* 警示背景 */
+            color       : #ffffff !important;                /* 白色文字 */
+            font-weight : bold !important;                     /* 強制粗體 */
+            text-align  : left !important;                     /* 靠左對齊 */
         }
         .c-cat-sum-row-error {
-            background : #fef2f2 !important;                   /* 淡紅背景 */
-            color      : #dc2626 !important;                   /* 深紅文字 */
-            font-weight: bold !important;                        /* 強制粗體 */
+            background : #fef2f2 !important;                 /* 淡紅背景 */
+            color      : #dc2626 !important;                 /* 深紅文字 */
+            font-weight: bold !important;                      /* 強制粗體 */
         }
         
         /* 統計資料細節排版與色彩 */
@@ -652,32 +658,34 @@
         .bg-cat-錯誤  { background-color: #ffe4e6; }
 
         /* 至臻系列作物專屬獨立半透明底色 */
-        .bg-crop-大王 { background-color: rgba(234, 179,   8, 0.40); }  /* 金黃 */
-        .bg-crop-葵花 { background-color: rgba(250, 204,  21, 0.45); }  /* 明黃 */
-        .bg-crop-松樹 { background-color: rgba( 34, 197,  94, 0.35); }  /* 翠綠 */
-        .bg-crop-仙象 { background-color: rgba( 16, 185, 129, 0.35); }  /* 翡翠綠 */
-        .bg-crop-奇菇 { background-color: rgba(249, 115,  22, 0.35); }  /* 亮橙 */
-        .bg-crop-蟠桃 { background-color: rgba(251, 113, 133, 0.40); }  /* 粉紅 */
-        .bg-crop-葡萄 { background-color: rgba(168,  85, 247, 0.35); }  /* 紫羅蘭 */
-        .bg-crop-天椒 { background-color: rgba(239,  68,  68, 0.35); }  /* 鮮紅 */
-        .bg-crop-彼岸 { background-color: rgba(225 , 29,  72, 0.40); }  /* 深紅玫瑰 */
-        .bg-crop-幻月 { background-color: rgba(129, 140, 248, 0.40); }  /* 靛藍月光藍 */
-        .bg-crop-龍狗 { background-color: rgba(244,  63,  94, 0.40); }  /* 火紅粉 */
-        .bg-crop-紅包 { background-color: rgba(220,  38,  38, 0.45); }  /* 節慶紅 */
-        .bg-crop-蘆薈 { background-color: rgba(132, 204,  22, 0.40); }  /* 嫩綠檸檬綠 */
-        .bg-crop-月蟾 { background-color: rgba(100, 116, 139, 0.35); }  /* 藍灰月灰 */
-        .bg-crop-月兔 { background-color: rgba(203, 213, 225, 0.50); }  /* 柔和銀白 */
-        .bg-crop-梅樹 { background-color: rgba(236,  72, 153, 0.35); }  /* 玫紅 */
-        .bg-crop-星玫 { background-color: rgba( 56, 189, 248, 0.40); }  /* 星空天藍 */
-        .bg-crop-蹄蓮 { background-color: rgba(241, 245, 249, 0.70); }  /* 馬蹄純白 */
-        .bg-crop-幽幽 { background-color: rgba( 20, 184, 166, 0.35); }  /* 幽藍蒂芬妮綠 */
-        .bg-crop-舞拉 { background-color: rgba( 71,  55,  86, 0.4 ); }  /* 舞動夢幻紫 */
-        .bg-crop-水仙 { background-color: rgba( 56, 189, 248, 0.30); }  /* 秋水湖藍 */
+        .bg-crop-大王 { background-color: rgba(234, 179,   8, 0.20); }  /* 金黃 */
+        .bg-crop-葵花 { background-color: rgba(250, 204,  21, 0.20); }  /* 明黃 */
+        .bg-crop-松樹 { background-color: rgba( 34, 197,  94, 0.20); }  /* 翠綠 */
+        .bg-crop-仙象 { background-color: rgba( 16, 185, 129, 0.20); }  /* 翡翠綠 */
+        .bg-crop-奇菇 { background-color: rgba(249, 115,  22, 0.20); }  /* 亮橙 */
+        .bg-crop-蟠桃 { background-color: rgba(251, 113, 133, 0.20); }  /* 粉紅 */
+        .bg-crop-葡萄 { background-color: rgba(168,  85, 247, 0.20); }  /* 紫羅蘭 */
+        .bg-crop-天椒 { background-color: rgba(239,  68,  68, 0.20); }  /* 鮮紅 */
+        .bg-crop-彼岸 { background-color: rgba(225 , 29,  72, 0.20); }  /* 深紅玫瑰 */
+        .bg-crop-幻月 { background-color: rgba(129, 140, 248, 0.20); }  /* 靛藍月光藍 */
+        .bg-crop-龍狗 { background-color: rgba(244,  63,  94, 0.20); }  /* 火紅粉 */
+        .bg-crop-紅包 { background-color: rgba(220,  38,  38, 0.20); }  /* 節慶紅 */
+        .bg-crop-蘆薈 { background-color: rgba(132, 204,  22, 0.20); }  /* 嫩綠檸檬綠 */
+        .bg-crop-月蟾 { background-color: rgba(100, 116, 139, 0.20); }  /* 藍灰月灰 */
+        .bg-crop-月兔 { background-color: rgba(203, 213, 225, 0.20); }  /* 柔和銀白 */
+        .bg-crop-梅樹 { background-color: rgba(236,  72, 153, 0.20); }  /* 玫紅 */
+        .bg-crop-星玫 { background-color: rgba( 56, 189, 248, 0.20); }  /* 星空天藍 */
+        .bg-crop-蹄蓮 { background-color: rgba(241, 245, 249, 0.20); }  /* 馬蹄純白 */
+        .bg-crop-幽幽 { background-color: rgba( 20, 184, 166, 0.20); }  /* 幽藍蒂芬妮綠 */
+        .bg-crop-舞拉 { background-color: rgba( 71,  55,  86, 0.20); }  /* 舞動夢幻紫 */
+        .bg-crop-水仙 { background-color: rgba( 56, 189, 248, 0.20); }  /* 秋水湖藍 */
         
         /* 進階特殊型態之數字與字體加粗強調樣式 */
         .t-style-異 .c-level-text { color: #00b050; font-size: 11px; font-weight: bold; }
         .t-style-幻 .c-level-text { color: #00b0f0; font-size: 11px; font-weight: bold; }
         .t-style-巨 .c-level-text { color: #ff0000; font-size: 11px; font-weight: bold; }
+        .t-style-銀 .c-level-text { color: #71717a; font-size: 11px; font-weight: bold; }
+        .t-style-金 .c-level-text { color: #eab308; font-size: 11px; font-weight: bold; }
         .t-style-晶 .c-level-text { color: #2563eb; font-size: 11px; font-weight: bold; }
         
         .bg-style-流 { 
@@ -810,10 +818,18 @@
 
                 <div class="c-control-group">
                     <span>選擇型態：</span>
-                    <button class="c-type-btn js-type-btn c-active" data-type="普">普</button>
                     <button class="c-type-btn js-type-btn         " data-type="異">異</button>
                     <button class="c-type-btn js-type-btn         " data-type="幻">幻</button>
+                </div>
+
+                <div class="c-control-group">
                     <button class="c-type-btn js-type-btn         " data-type="巨">巨</button>
+                </div>
+
+                <div class="c-control-group">
+                    <button class="c-type-btn js-type-btn c-active" data-type="普">普</button>
+                    <button class="c-type-btn js-type-btn         " data-type="銀">銀</button>
+                    <button class="c-type-btn js-type-btn         " data-type="金">金</button>
                     <button class="c-type-btn js-type-btn         " data-type="晶">晶</button>
                     <button class="c-type-btn js-type-btn         " data-type="流">流</button>
                     <button class="c-type-btn js-type-btn         " data-type="星">星</button>
