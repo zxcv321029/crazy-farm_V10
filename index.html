@@ -19,7 +19,7 @@
             --border-grid    : 1px solid #e2e8f0;           /* 主邊框線顏色 */ 
             --accent-blue    : #475569;                     /* 強調色 */
 
-            --color-type-yi  : #00b050;                     /* 異 */
+            --color-type-yi  : #cc66ff;                     /* 異 */
             --color-type-huan: #00b0f0;                     /* 幻 */
             --color-type-ju  : #ff0000;                     /* 巨 */
             --color-type-pu  : #000000;                     /* 普 */
@@ -64,7 +64,9 @@
 
         .c-header-container {                                 /* 頂部控制台外層容器 */
             width          : 100%;                            /* 外層容器，寬度佔滿 100% */
+            min-width      : 460px;                           /* 最小寬度維持 */
             max-width      : 1850px;                          /* 最大寬度，防止過寬 */
+            margin         : 0 auto;                          /* 讓區塊在畫面中水平置中 */
             margin-bottom  : 10px;                            /* 下方外距 */
             text-align     : center;                          /* 文字與元素水平置中 */
             transition     : all 0.2s;                        /* 過渡動畫時間 */
@@ -105,6 +107,7 @@
             top            : 5px;                             /* 凍結頂部距離 */
             z-index        : 2000;                            /* 設定超高層級 */
             width          : 100%;                            /* 寬度維持 100% */
+            min-width      : 460px;                           /* 最小寬度維持 */
             max-width      : 1850px;                          /* 最大寬度維持 */
             margin         : 5px auto;                        /* 上下左右外距 */
             padding-bottom : 5px;                             /* 凍結下方內距 */
@@ -116,7 +119,7 @@
     /* 區塊三：控制台內部元件群                                       */
     /* ============================================================ */
 
-        select, input[type="number"] {                        /* 第一排：[選定作物] 下拉選單 與 [果實] 數字輸入框 的共通樣式 */
+        select, input[type="number"] {                        /* 全域下拉選單與數字輸入框基礎樣式 */
             padding      : 4px 10px;                          /* 上下左右內距 */
             border       : var(--border-grid);                /* 實線邊框顏色 */
             border-radius: 8px;                               /* 四角圓角 */
@@ -322,7 +325,7 @@
             display       : flex;                              /* 彈性排版 */
             flex-direction: column;                            /* 垂直縱向排列 */
             min-width     : 400px;                             /* 卡片最小寬度 */
-            max-width     : 500px;                             /* 卡片最大寬度 */
+            max-width     : 400px;                             /* 卡片最大寬度 */
             max-height    : 1800px;                            /* 卡片最大高度 */
             padding       : 16px;                              /* 四周內距 */
             background    : var(--bg-container);               /* 容器背景顏色 */
@@ -444,8 +447,6 @@
             box-sizing     : border-box !important;            /* 強制邊框尺寸計算方式 */
             width          : 100%;                             /* 寬度佔滿單元格 */
             padding        : 3px 0px !important;               /* 上下內距 */
-            border         : var(--border-grid);               /* 實線邊框 */
-            border-radius  : 4px;                              /* 圓角弧度 */
             text-align     : center;                           /* 文字置中 */
             font-size      : 10px !important;                  /* 字型大小 */
             -moz-appearance: textfield;                        /* 移除 Firefox 數字輸入框箭頭 */
@@ -817,28 +818,34 @@
                 </div>
 
                 <div class="c-control-group">
-                    <span>選擇型態：</span>
+                    <span>型態一：</span>
                     <button class="c-type-btn js-type-btn         " data-type="異">異</button>
                     <button class="c-type-btn js-type-btn         " data-type="幻">幻</button>
                 </div>
 
                 <div class="c-control-group">
+                    <span>型態二：</span>
                     <button class="c-type-btn js-type-btn         " data-type="巨">巨</button>
                 </div>
 
                 <div class="c-control-group">
+                    <span>型態三：</span>
                     <button class="c-type-btn js-type-btn c-active" data-type="普">普</button>
                     <button class="c-type-btn js-type-btn         " data-type="銀">銀</button>
                     <button class="c-type-btn js-type-btn         " data-type="金">金</button>
                     <button class="c-type-btn js-type-btn         " data-type="晶">晶</button>
                     <button class="c-type-btn js-type-btn         " data-type="流">流</button>
                     <button class="c-type-btn js-type-btn         " data-type="星">星</button>
-                    <button class="c-type-btn js-type-btn         " data-type="清">🧼 擦除</button>
                 </div>
+
 
                 <div class="c-control-group">
                     <label for="js-levelInput">果實數量：</label>
-                    <input type="number" id="js-levelInput" min="1" max="9" value="1" style="width: 50px;">
+                    <input type="number" id="js-levelInput" min="1" max="9" value="1" style="width: 55px;">
+                </div>
+
+                <div class="c-control-group">
+                    <button class="c-type-btn js-type-btn         " data-type="清">🧼 擦除</button>
                 </div>
 
                 <div class="c-control-group">
@@ -965,21 +972,24 @@
                 { name: '月兔　　', short: '月兔', weight: 23.8, price: "13.5 m" }, { name: '月影梅　', short: '梅樹', weight:  3.4, price: " 6.0 m" }, 
                 { name: '星空玫瑰', short: '星玫', weight: 10.2, price: "11.2 m" }, { name: '馬蹄蓮　', short: '蹄蓮', weight: 20.4, price: " 5.0 m" },
                 { name: '鈴蘭幽幽', short: '幽幽', weight: 23.8, price: "15.0 m" }, { name: '舞柿黛拉', short: '舞拉', weight: 42.5, price: "28.0 m" },
-                { name: '秋水仙　', short: '水仙', weight: 34.0, price: "33.0 m" }
+                { name: '秋水仙　', short: '水仙', weight: 34.0, price: "33.0 m" }, { name: '雪蓮　　', short: '雪蓮', weight:  0.0, price: " 0.0 m" },
+                { name: '銀杏　　', short: '銀杏', weight:  0.0, price: " 0.0 m" }, { name: '瘋象南瓜', short: '瘋象', weight:  0.0, price: " 0.0 m" }
             ],
             '橙色': [
                 { name: '草莓　　', short: '草莓', weight:  9.0, price: "1.25 m" }, { name: '奇異果　', short: '奇異', weight: 14.5, price: " 600 k" },
                 { name: '榴槤　　', short: '榴槤', weight: 63.5, price: "1.75 m" }, { name: '荔枝　　', short: '荔枝', weight: 24.5, price: " 2.0 m" }, 
                 { name: '月核樹　', short: '核樹', weight: 17.2, price: " 2.0 m" }, { name: '液光藤　', short: '光藤', weight: 20.5, price: " 3.1 m" },
                 { name: '柚子　　', short: '柚子', weight: 61.2, price: " 1.9 m" }, { name: '菠菜　　', short: '菠菜', weight: 20.4, price: " 3.5 m" },
-                { name: '歌柿黛拉', short: '歌拉', weight:  0.0, price: " 0.0 m" }
+                { name: '歌柿黛拉', short: '歌拉', weight:  0.0, price: " 0.0 m" }, { name: '靈芝　　', short: '靈芝', weight:  0.0, price: " 0.0 m" },
+                { name: '藏紅花　', short: '藏花', weight:  0.0, price: " 0.0 m" }
             ],
             '紫色': [
                 { name: '香蕉　　', short: '香蕉', weight: 10.5, price: " 300 k" }, { name: '蘋果　　', short: '蘋果', weight: 40.0, price: " 150 k" }, 
                 { name: '石榴　　', short: '石榴', weight: 21.5, price: " 250 k" }, { name: '椰子　　', short: '椰子', weight: 42.0, price: " 500 k" }, 
                 { name: '南瓜　　', short: '南瓜', weight:220.0, price: " 150 k" }, { name: '櫻桃　　', short: '櫻桃', weight: 10.5, price: " 400 k" },
                 { name: '龍眼　　', short: '龍眼', weight:  8.5, price: " 350 k" }, { name: '柿子　　', short: '柿子', weight: 37.6, price: " 180 k" }, 
-                { name: '星葉菜　', short: '星葉', weight: 10.2, price: " 500 k" }, { name: '月莓　　', short: '月莓', weight:  8.5, price: " 300 k" }
+                { name: '星葉菜　', short: '星葉', weight: 10.2, price: " 500 k" }, { name: '月莓　　', short: '月莓', weight:  8.5, price: " 300 k" }, 
+                { name: '芒果　　', short: '芒果', weight:  0.0, price: " 400 k" }
             ],
             '藍色': [
                 { name: '玉米　　', short: '玉米', weight: 42.0, price: "  90 k" }, { name: '西瓜　　', short: '西瓜', weight:170.0, price: "  60 k" }, 
