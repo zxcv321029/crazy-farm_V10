@@ -19,10 +19,10 @@
             --border-grid    : 1px solid #e2e8f0;           /* 主邊框線顏色 */ 
             --accent-blue    : #475569;                     /* 強調色 */
 
+            --color-type-pu  : #000000;                     /* 普 */
             --color-type-yi  : #cc66ff;                     /* 異 */
             --color-type-huan: #00b0f0;                     /* 幻 */
             --color-type-ju  : #ff0000;                     /* 巨 */
-            --color-type-pu  : #000000;                     /* 普 */
             --color-type-yin : #71717a;                     /* 銀 */
             --color-type-jin : #eab308;                     /* 金 */
             --color-type-jing: #2563eb;                     /* 晶 */
@@ -129,7 +129,7 @@
 
         .c-type-btn {                                         /* 第一排：型態按鈕通用樣式 */
             padding      : 4px 10px;                          /* 上下左右內距 */
-            background   : #ffffff;                         /* 預設純白背景 */
+            background   : var(--bg-container);               /* 預設純白背景 */
             border       : var(--border-grid);                /* 實線邊框顏色 */
             border-radius: 8px;                               /* 四角圓角 */
             font-size    : 14px;                              /* 文字大小 */
@@ -142,10 +142,10 @@
         }
 
         /* 各作物型態：字體配色 */
+        [data-type="普"] { color: var(--color-type-pu);   }
         [data-type="異"] { color: var(--color-type-yi);   }
         [data-type="幻"] { color: var(--color-type-huan); }
         [data-type="巨"] { color: var(--color-type-ju);   }
-        [data-type="普"] { color: var(--color-type-pu);   }
         [data-type="銀"] { color: var(--color-type-yin);  }
         [data-type="金"] { color: var(--color-type-jin);  }
         [data-type="晶"] { color: var(--color-type-jing); }
@@ -154,10 +154,10 @@
         [data-type="清"] { color: var(--color-type-ju);   }
 
         /* 各作物型態：點擊時的配色 */
+        .c-type-btn[data-type="普"].c-active { background-color : #f1f5f9; border-color : #94a3b8; }
         .c-type-btn[data-type="異"].c-active { background-color : #e6f7ed; border-color : #00b050; }
         .c-type-btn[data-type="幻"].c-active { background-color : #e6fafe; border-color : #00b0f0; }
         .c-type-btn[data-type="巨"].c-active { background-color : #fef2f2; border-color : #ff0000; }
-        .c-type-btn[data-type="普"].c-active { background-color : #f1f5f9; border-color : #94a3b8; }
         .c-type-btn[data-type="銀"].c-active { background-color : #f4f4f5; border-color : #a1a1aa; }
         .c-type-btn[data-type="金"].c-active { background-color : #fefce8; border-color : #eab308; }
         .c-type-btn[data-type="晶"].c-active { background-color : #eff6ff; border-color : #2563eb; }
@@ -293,7 +293,7 @@
 
         .c-main-layout {                                       /* 主要區塊：預設為電腦寬螢幕三欄橫向佈局 */
             display              : grid;                       /* 網格排版 */
-            grid-template-columns: 400px 1fr 400px;            /* 設定左右固定 400px，中間自適應佔滿 */
+            grid-template-columns: 450px 1fr 450px;            /* 設定左右固定 400px，中間自適應佔滿 */
             justify-content      : center;                     /* 水平置中對齊 */
             gap                  : 15px;                       /* 欄位間距 */
         /*  width                : 100%;                       /* 寬度佔滿 100% → 暫時移除 */
@@ -312,21 +312,21 @@
         }
 
         /* ============================================================ */ 
-        /* 區塊七：左右側邊欄與卡片容器基礎樣式                            */
+        /* 區塊七：左右側邊欄、卡片容器與內嵌表格樣式                       */
         /* ============================================================ */
 
-        /* 7.1 外層結構與卡片容器 */
-        .c-sidebar-left, .c-sidebar-right {                    /* [外框] 左右側邊欄：基礎垂直彈性佈局 */
+        /* 7.1 外層側邊欄結構與主卡片容器 */
+
+        .c-sidebar-left, .c-sidebar-right {                    /* 左右側邊欄外框：採用垂直彈性佈局 */
             display       : flex;                              /* 彈性排版 */
             flex-direction: column;                            /* 垂直縱向排列 */
         }
 
-        .c-panel-content-card {                                /* [卡片] 側邊卡片：內容箱體白色容器外觀 */
+        .c-panel-content-card {                                /* 側邊主卡片：白色內容箱體容器外觀 */
             display       : flex;                              /* 彈性排版 */
             flex-direction: column;                            /* 垂直縱向排列 */
-            min-width     : 400px;                             /* 卡片最小寬度 */
-            max-width     : 400px;                             /* 卡片最大寬度 */
-            max-height    : 1800px;                            /* 卡片最大高度 */
+            width         : 450px;                             /* 卡片固定寬度 */
+            height        : 1800px;                            /* 卡片固定高度 */
             padding       : 16px;                              /* 四周內距 */
             background    : var(--bg-container);               /* 容器背景顏色 */
             border        : var(--border-grid);                /* 實線邊框 */
@@ -334,7 +334,7 @@
             box-shadow    : 0 4px 10px rgba(0,0,0,0.05);     /* 懸浮卡片陰影 */
         }
 
-        .c-panel-title {                                       /* [卡片頂部] 標題列樣式 */
+        .c-panel-title {                                       /* 卡片頂部標題列：帶圖示與文字 */
             display      : flex;                               /* 彈性排版 */
             align-items  : center;                             /* 垂直置中對齊 */
             flex-shrink  : 0;                                  /* 禁止擠壓收縮 */
@@ -345,7 +345,7 @@
             font-weight  : bold;                               /* 文字粗體 */
         }
 
-        .c-grid-summary-box, .c-bag-summary-box {              /* [卡片次層] 頂部四格快訊數據儀表板 (左右側邊欄通用) */
+        .c-summary-box {                                       /* 四格快訊儀表板：左右側邊欄頂部的數據總結方塊 */
             display              : grid;                       /* 網格排版 */
             grid-template-columns: 1fr 1fr;                    /* 平均分為雙欄 */
             flex-shrink          : 0;                          /* 禁止擠壓收縮 */
@@ -358,82 +358,90 @@
             font-size            : 14px;                       /* 文字大小 */
         }
 
-        /* 數據儀表板：單一小卡片外觀 */
-        .c-summary-item  { display: flex; flex-direction: column; padding: 6px; background: #ffffff; border: var(--border-grid); border-radius: 8px; } /* 數據單格容器 */
-        .c-summary-label { color: #64748b; font-weight: 500; }                                    /* 數據標籤文字樣式 */
-        .c-summary-val   { margin-top: 2px; color: #2563eb; font-size: 14px; font-weight: bold; } /* 數據數值文字樣式 */
-
-        .c-table-scroll-container {                            /* [卡片內部] 側邊卡片：滾動條獨立限制容器 */
-            overflow-y   : auto;                               /* 內容超長時顯示垂直滾動條 */
-            flex         : 1;                                  /* 自動佔滿剩餘高度 */
-            padding-right: 2px;                                /* 右側內距預留滾動條空間 */
+        .c-summary-item  {                                     /* 數據儀表板：小卡片單格容器樣式 */
+            display       : flex;                              /* 彈性排版 */
+            flex-direction: column;                            /* 垂直縱向排列 */
+            padding       : 6px;                               /* 內距 */
+            background    : var(--bg-container);               /* 背景顏色 */
+            border        : var(--border-grid);                /* 實線邊框 */
+            border-radius : 8px;                               /* 圓角弧度 */
+        } 
+        
+        .c-summary-label {                                     /* 數據儀表板：小卡片標籤文字樣式 */
+            color      : #64748b;                            /* 文字顏色 */
+            font-weight: 500;                                  /* 文字中粗 */
         }
 
-        /* 7.2 表格通用基底與特殊列 */
+        .c-summary-val {                                       /* 數據儀表板：小卡片數值文字樣式 */
+            margin-top : 2px;                                  /* 上方外距 */
+            color      : #2563eb;                            /* 文字顏色 */
+            font-weight: bold;                                 /* 文字粗體 */
+        }
 
-        .c-inventory-table {                                   /* 左側庫存表格基底 */
+        .c-table-scroll-container {                            /* 表格內容滾動容器：超長時自動顯示垂直捲軸 */
+            overflow-y   : auto;                               /* 顯示垂直滾動條 */
+            flex         : 1;                                  /* 自動佔滿卡片剩餘高度 */
+            padding-right: 1px;                                /* 右側內距預留滾動條空間 */
+        }
+
+        /* 7.2 表格通用基礎與特殊列排版 */
+
+        .c-inventory-table, .c-stats-table {                   /* 背包種子及田間統計表格基底 */
             width          : 100%;                             /* 寬度佔滿 100% */
-            border-collapse: collapse;                         /* 合併邊框 */
+            border-collapse: collapse;                         /* 相鄰單元格的雙重邊框合併為單線邊框 */
             table-layout   : auto;                             /* 自動欄寬算法 */
         }
 
-        .c-stats-table {                                       /* 右側統計表格基底 */
-            width          : 100%;                             /* 寬度佔滿 100% */
-            border-collapse: collapse;                         /* 合併邊框 */
-            table-layout   : auto;                             /* 自動欄寬算法 */
-        }
-
-        .c-inventory-table th, .c-stats-table th {             /* 表格：頂部欄位標題 (th) */
+        .c-inventory-table th, .c-stats-table th {             /* 表格頂部欄位標題 (Sticky 凍結) */
             position     : sticky;                             /* 捲動時凍結頂部 */
             top          : 0;                                  /* 凍結頂部距離 */
-            z-index      : 10;                                 /* 避免被下方表格內容覆蓋 */
+            z-index      : 10;                                 /* 確保層級高於表格內容 */
             padding      : 6px 2px;                            /* 上下左右內距 */
             background   : #f8fafc;                          /* 背景顏色 */
             border-bottom: var(--border-grid);                 /* 底部實線邊框 */
             color        : #64748b;                          /* 文字顏色 */
-            font-size    : 10px;                               /* 字型大小 */
+            font-size    : 11px;                               /* 字型大小 */
         }
 
-        .c-inventory-table td, .c-stats-table td {             /* 表格：資料格 (td) */
+        .c-inventory-table td, .c-stats-table td {             /* 表格內資料儲存格 (td) */
             padding      : 4px 1px;                            /* 上下左右內距 */
-            border-bottom: 1px solid #f1f5f9;                /* 底部分隔實線邊框 */
-            font-size    : 10px;                               /* 字型大小 */
+            border-bottom: 1px solid #f1f5f9;                /* 底部分隔線 */
+            font-size    : 11px;                               /* 字型大小 */
             text-align   : center;                             /* 文字水平置中 */
         }
 
-        .c-cat-row {                                           /* [特殊列] 系列大標題列 */
-            padding-left: 6px  !important;                     /* 強制左側縮排 */
+        .c-cat-row {                                           /* 各系列大標題列 */
+            padding-left: 8px        !important;               /* 強制左側縮排 */
             background  : #f1f5f9;                           /* 背景顏色 */
             color       : #475569;                           /* 文字顏色 */
-            font-weight : bold !important;                     /* 強制粗體 */
-            text-align  : left !important;                     /* 強制靠左對齊 */
+            font-weight : bold ;                               /* 文字粗體 */
+            text-align  : left       !important;               /* 強制靠左對齊 */
         }
         
-        .c-cat-sum-row {                                       /* [特殊列] 系列小計列 */
+        .c-cat-sum-row {                                       /* 各系列小計總計列 */
             background : #fff1f2;                            /* 背景顏色 */
             color      : #e11d48;                            /* 文字顏色 */
-            font-weight: bold !important;                      /* 強制粗體 */
+            font-weight: bold;                                 /* 強制粗體 */
         }
 
-        /* 7.3 左側「背包庫存」內部元件 */
+        /* 7.3 左側「背包庫存面板」專屬元件 */
         
-        .c-global-inv-sum-row {                                /* 背包全場總計列 */
+        .c-global-inv-sum-row {                                /* 頂部「全部庫存總計」列 */
             background : #e0f2fe;                            /* 背景顏色 */
             color      : #0369a1;                            /* 文字顏色 */
-            font-weight: bold !important;                      /* 強制粗體 */
+            font-weight: bold;                                 /* 文字粗體 */
         }
 
-        .c-clickable-crop {                                    /* 可點選之作物文字 (第一欄) */
+        .c-clickable-crop {                                    /* 可點選的作物名稱（點擊可快速切換刷子） */
             font-weight: bold;                                 /* 文字粗體 */
             cursor     : pointer;                              /* 滑鼠點擊手勢 */
         }
-        .c-clickable-crop:hover {
-            background-color: #ffffcc;                       /* 懸浮時亮黃底色 */
-            text-decoration : underline;                       /* 懸浮時顯示下劃線 */
-            font-size       : 12px;                            /* 字型放大 */
+
+        .c-clickable-crop:hover {                              /* 滑鼠懸浮時呈現亮黃色底 */
+            background-color: #ffffcc;                       /* 背景顏色 */
         }
 
-        .c-inv-static-input {                                  /* 背包靜態唯讀欄位 (第二、三欄：重量、價格) */
+        .c-inv-static-input {                                  /* 背包靜態資訊欄位（用於重量與價格顯示） */
             width         : 100%;
             background    : transparent;                       /* 透明背景 */
             border        : none;                              /* 無邊框 */
@@ -443,39 +451,76 @@
             pointer-events: none;                              /* 停用滑鼠點擊與選取 */
         }
 
-        .c-inv-input {                                         /* 背包數字輸入框 (第四~六欄：普、異、幻) */
+        .c-inv-input {                                         /* 背包動態數字欄位 (普/異/幻) */
             box-sizing     : border-box !important;            /* 強制邊框尺寸計算方式 */
-            width          : 100%;                             /* 寬度佔滿單元格 */
-            padding        : 3px 0px !important;               /* 上下內距 */
+            width          : 100%;                             /* 寬度佔滿儲存格 */
+            padding        : 3px 0px    !important;            /* 上下左右內距 */
             text-align     : center;                           /* 文字置中 */
-            font-size      : 10px !important;                  /* 字型大小 */
+            font-size      : 10px       !important;            /* 字型大小 */
             -moz-appearance: textfield;                        /* 移除 Firefox 數字輸入框箭頭 */
             appearance     : textfield;                        /* 移除標準數字輸入框箭頭 */
         }
         .c-inv-input::-webkit-outer-spin-button,
         .c-inv-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }   /* 隱藏 Webkit 數字微調箭頭 */
-        .c-inv-input::placeholder               { color: #94a3b8; font-weight: normal; } /* 輸入框占位字元樣式 */
+        .c-inv-input::placeholder               { color: #94a3b8; font-weight: normal; } /* 數字未填時的占位字元樣式 */
 
-        .c-inv-total-display {                                 /* 單列總計唯讀顯示格 (第七欄：總) */
-            background    : #fff5f5 !important;              /* 背景顏色 */
-            border        : none !important;                   /* 無邊框 */
-            color         : #e11d48 !important;              /* 文字顏色 */
-            font-size     : 10px;                              /* 字型大小 */  
+        .c-inv-total-display {                                 /* 單列總計唯讀顯示格（每一列種子的加總數量） */
+            background    : #fff1f2   !important;            /* 背景顏色 */
+            border        : none        !important;            /* 無邊框 */
+            color         : #e11d48   !important;            /* 文字顏色 */
+            font-size     : 10px        !important;            /* 字型大小 */  
             text-align    : center;                            /* 文字置中 */
         }
 
         /* 背包文字縮排輔助類別 */
-        .c-text-indent-sm { padding-left:  4px !important; text-align: left !important; }  /* 小縮排靠左 */
-        .c-text-indent-lg { padding-left: 20px !important; text-align: left !important; }  /* 大縮排靠左 */
+        .c-text-indent-sm { padding-left:  5px !important; text-align: left !important; }  /* 小縮排靠左：作物名稱 */
+        .c-text-indent-lg { padding-left: 20px !important; text-align: left !important; }  /* 大縮排靠左：系列加總 */
 
-        /* 7.4 右側「田間統計」內部元件 */
+        /* 7.4 右側「田間即時統計面板」專屬元件 */
 
-        /* 表格最上方「全部田間總計」列 */
-
-        .c-total-type-row {                                    /* 田間總計列 */
+        .c-total-type-row {                                    /* 頂部田間總計列（顯示全場各種型態總數） */
             background : #e0f2fe;                            /* 背景顏色 */
             color      : #0369a1;                            /* 文字顏色 */
-            font-weight: bold !important;                      /* 強制粗體 */
+            font-weight: bold;                                 /* 強制粗體 */
+        }
+
+        .c-cat-row-error {                                     /* 錯誤系列標題列（當讀取到未定義作物時） */
+            padding-left: 6px       !important;                /* 左側內距 */
+            background  : #f87171 !important;                /* 警示背景 */
+            color       : #ffffff !important;                /* 文字顏色 */
+            font-weight : bold      !important;                /* 強制粗體 */
+            text-align  : left      !important;                /* 靠左對齊 */
+        }
+        
+        .c-cat-sum-row-error {                                 /* 錯誤系列小計列 */
+            background : #fef2f2 !important;                 /* 背景顏色 */
+            color      : #dc2626 !important;                 /* 文字顏色 */
+            font-weight: bold      !important;                 /* 強制粗體 */
+        }
+
+        .c-stat-item-row {                                     /* 作物統計明細列互動手勢 */
+            cursor: pointer;                                   /* 滑鼠點擊手勢 */
+        }
+
+        .c-stat-text-left {                                    /* 統計面板中的作物名稱靠左對齊 */
+            padding-left: 5px  !important;                     /* 左側內距 */
+            text-align  : left !important;                     /* 靠左對齊 */
+        }
+
+        .c-stat-text-left:hover {                              /* 統計作物名稱懸浮 */
+            background-color: #ffffcc;                       /* 背景顏色 */
+        }
+
+        .c-stat-bg-total {                                     /* 統計表「作物總數」欄位背景 */
+            background-color : #dbeafe;                      /* 背景顏色 */
+            color            : #1e40af;                      /* 文字顏色 */
+            font-weight      : bold;                           /* 文字粗體 */
+        }
+        
+        .c-stat-bg-fruit {                                     /* 統計表「果實總數」欄位背景 */
+            background-color : #fff1f2;                      /* 背景顏色 */
+            color            : #e11d48;                      /* 文字顏色 */
+            font-weight      : bold;                           /* 文字粗體 */
         }
 
         .c-stats-table tr.c-highlighted-row {                  /* 滑鼠懸停互動高亮列 */
@@ -484,31 +529,11 @@
             outline         : 2px solid #f97316;             /* 外圍橘色粗邊框 */
         }
 
-        .c-cat-row-error {                                     /* 錯誤系列標題與小計列 (警示度提升) */
-            padding-left: 6px !important;                      /* 左側內距 */
-            background  : #f87171 !important;                /* 警示背景 */
-            color       : #ffffff !important;                /* 白色文字 */
-            font-weight : bold !important;                     /* 強制粗體 */
-            text-align  : left !important;                     /* 靠左對齊 */
+        .c-no-data-msg {                                       /* 無資料時提示訊息 */
+            padding   : 20px 0;                                /* 上下左右內距 */
+            color     : #94a3b8;                             /* 文字顏色 */
+            text-align: center;                                /* 置中對齊 */
         }
-        .c-cat-sum-row-error {
-            background : #fef2f2 !important;                 /* 淡紅背景 */
-            color      : #dc2626 !important;                 /* 深紅文字 */
-            font-weight: bold !important;                      /* 強制粗體 */
-        }
-        
-        /* 統計資料細節排版與色彩 */
-        .c-stat-text-left     { padding-left: 6px !important; text-align: left !important; }                  /* 明細項目靠左 */
-        
-        .c-stat-text-danger   { color: #b91c1c; font-weight: bold; }                                        /* 警告性紅字強調 */
-
-        .c-stat-bg-total      { background: #dbeafe; color: #1e40af; font-weight: bold; }                 /* 總計格背景 */
-        .c-stat-bg-fruit      { background: #ffe4e6; color: #b91c1c; font-weight: bold; }                 /* 果實數總計格背景 */
-        .c-stat-bg-sub        { background: #f8fafc; font-weight: bold; }                                   /* 小計格背景 */
-        .c-stat-bg-item-fruit { background: #fff5f5; color: #e11d48; font-weight: bold; }                 /* 單項果實數背景 */
-
-        .c-stat-item-row { cursor: pointer; }                                                                 /* 明細列點擊手勢 */
-        .c-no-data-msg   { padding: 20px 0; color: #94a3b8; text-align: center; }                           /* 無資料提示訊息 */
         
         /* ============================================================ */
         /* 區塊八：中間地圖區欄位佈局（Map Wrapper / Container）           */
@@ -680,6 +705,10 @@
         .bg-crop-幽幽 { background-color: rgba( 20, 184, 166, 0.20); }  /* 幽藍蒂芬妮綠 */
         .bg-crop-舞拉 { background-color: rgba( 71,  55,  86, 0.20); }  /* 舞動夢幻紫 */
         .bg-crop-水仙 { background-color: rgba( 56, 189, 248, 0.20); }  /* 秋水湖藍 */
+        .bg-crop-雪蓮 { background-color: rgba(247, 247, 239, 0.2 ); }  /*  */
+        .bg-crop-銀杏 { background-color: rgba(239, 246,  28, 0.32); }  /*  */
+        .bg-crop-瘋象 { background-color: rgba( 61, 123,  13, 0.28); }  /*  */
+
         
         /* 進階特殊型態之數字與字體加粗強調樣式 */
         .t-style-異 .c-level-text { color: #00b050; font-size: 11px; font-weight: bold; }
@@ -819,6 +848,7 @@
 
                 <div class="c-control-group">
                     <span>型態一：</span>
+                    <button class="c-type-btn js-type-btn c-active" data-type="普">普</button>
                     <button class="c-type-btn js-type-btn         " data-type="異">異</button>
                     <button class="c-type-btn js-type-btn         " data-type="幻">幻</button>
                 </div>
@@ -830,7 +860,6 @@
 
                 <div class="c-control-group">
                     <span>型態三：</span>
-                    <button class="c-type-btn js-type-btn c-active" data-type="普">普</button>
                     <button class="c-type-btn js-type-btn         " data-type="銀">銀</button>
                     <button class="c-type-btn js-type-btn         " data-type="金">金</button>
                     <button class="c-type-btn js-type-btn         " data-type="晶">晶</button>
@@ -879,7 +908,7 @@
             <div class="c-panel-content-card">
                 <div class="c-panel-title">🎒 背包種子庫存 (可點選名稱快選)</div>
 
-                <div class="c-bag-summary-box">
+                <div class="c-summary-box">
                     <div class="c-summary-item">
                         <span class="c-summary-label"                     >普通種子總計</span>
                         <span class="c-summary-val" id="js-bag-sum-normal">0 顆</span>
@@ -902,13 +931,13 @@
                     <table class="c-inventory-table">
                         <thead>
                             <tr>
-                                <th style="width: 30%;">作物</th>
-                                <th style="width: 10%;">重量</th>
-                                <th style="width: 10%;">價格</th>
-                                <th style="width: 10%;"> 普 </th>
-                                <th style="width: 10%;"> 異 </th>
-                                <th style="width: 10%;"> 幻 </th>
-                                <th style="width: 10%;"> 總 </th>
+                                <th style="width: 24%;">作物</th>
+                                <th style="width: 11%;">重量</th>
+                                <th style="width: 11%;">價格</th>
+                                <th style="width: 11%;"> 普 </th>
+                                <th style="width: 11%;"> 異 </th>
+                                <th style="width: 11%;"> 幻 </th>
+                                <th style="width: 11%;"> 總 </th>
                             </tr>
                         </thead>
                         <tbody id="js-inventoryBody"></tbody>
@@ -925,7 +954,7 @@
             <div class="c-panel-content-card">
                 <div class="c-panel-title">📊 田間即時栽種統計</div>
 
-                <div class="c-grid-summary-box">
+                <div class="c-summary-box">
                     <div class="c-summary-item">
                         <span class="c-summary-label">可種格數</span>
                         <span class="c-summary-val"  >512 格</span>
@@ -946,7 +975,20 @@
 
                 <div class="c-table-scroll-container">
                     <table class="c-stats-table">
-                        <thead><tr><th>作物</th><th>普</th><th>異</th><th>幻</th><th>巨</th><th>晶</th><th>流</th><th>星</th><th>總</th><th style="color: #e11d48; font-weight: bold;">果</th></tr></thead>
+                        <thead>
+                            <tr>
+                                <th style="width: 26%;">作物</th>
+                                <th style="width: 8%;">普</th>
+                                <th style="width: 8%;">異</th>
+                                <th style="width: 8%;">幻</th>
+                                <th style="width: 8%;">巨</th>
+                                <th style="width: 8%;">晶</th>
+                                <th style="width: 8%;">流</th>
+                                <th style="width: 8%;">星</th>
+                                <th style="width: 8%;">總</th>
+                                <th style="width: 8%;">果</th>
+                            </tr>
+                        </thead>
                         <tbody id="js-statsBody"></tbody>
                     </table>
                 </div>
@@ -972,16 +1014,15 @@
                 { name: '月兔　　', short: '月兔', weight: 23.8, price: "13.5 m" }, { name: '月影梅　', short: '梅樹', weight:  3.4, price: " 6.0 m" }, 
                 { name: '星空玫瑰', short: '星玫', weight: 10.2, price: "11.2 m" }, { name: '馬蹄蓮　', short: '蹄蓮', weight: 20.4, price: " 5.0 m" },
                 { name: '鈴蘭幽幽', short: '幽幽', weight: 23.8, price: "15.0 m" }, { name: '舞柿黛拉', short: '舞拉', weight: 42.5, price: "28.0 m" },
-                { name: '秋水仙　', short: '水仙', weight: 34.0, price: "33.0 m" }, { name: '雪蓮　　', short: '雪蓮', weight:  0.0, price: " 0.0 m" },
-                { name: '銀杏　　', short: '銀杏', weight:  0.0, price: " 0.0 m" }, { name: '瘋象南瓜', short: '瘋象', weight:  0.0, price: " 0.0 m" }
+                { name: '秋水仙　', short: '水仙', weight: 34.0, price: "33.0 m" }, { name: '雪蓮　　', short: '雪蓮', weight: 10.2, price: " 0.0 m" },
+                { name: '銀杏　　', short: '銀杏', weight:  5.1, price: "11.0 m" }, { name: '瘋象南瓜', short: '瘋象', weight: 45.2, price: "20.0 m" }
             ],
             '橙色': [
                 { name: '草莓　　', short: '草莓', weight:  9.0, price: "1.25 m" }, { name: '奇異果　', short: '奇異', weight: 14.5, price: " 600 k" },
                 { name: '榴槤　　', short: '榴槤', weight: 63.5, price: "1.75 m" }, { name: '荔枝　　', short: '荔枝', weight: 24.5, price: " 2.0 m" }, 
                 { name: '月核樹　', short: '核樹', weight: 17.2, price: " 2.0 m" }, { name: '液光藤　', short: '光藤', weight: 20.5, price: " 3.1 m" },
                 { name: '柚子　　', short: '柚子', weight: 61.2, price: " 1.9 m" }, { name: '菠菜　　', short: '菠菜', weight: 20.4, price: " 3.5 m" },
-                { name: '歌柿黛拉', short: '歌拉', weight:  0.0, price: " 0.0 m" }, { name: '靈芝　　', short: '靈芝', weight:  0.0, price: " 0.0 m" },
-                { name: '藏紅花　', short: '藏花', weight:  0.0, price: " 0.0 m" }
+                { name: '靈芝　　', short: '靈芝', weight:  0.0, price: " 2.0 m" }, { name: '藏紅花　', short: '藏花', weight:  0.0, price: " 4.0 m" },
             ],
             '紫色': [
                 { name: '香蕉　　', short: '香蕉', weight: 10.5, price: " 300 k" }, { name: '蘋果　　', short: '蘋果', weight: 40.0, price: " 150 k" }, 
@@ -1829,7 +1870,6 @@
             categoriesOrder.forEach(currentCat => {
                 let catCrops = [];
                 if (currentCat === '錯誤') {
-                    // ★【修正點 2】：舊作物直接以簡稱進行顯示與歸歸類
                     catCrops = Object.keys(statsMap)
                         .filter(k => statsMap[k].cat === '錯誤')
                         .map(k => ({ short: k, name: statsMap[k].name }));
@@ -1849,7 +1889,8 @@
 
                     // 初始化該稀有度系列的專屬小計歸納器
                     let catSubTotals = { 普: 0, 異: 0, 幻: 0, 巨: 0, 晶: 0, 流: 0, 星: 0, fruitSum: 0 };
-                    
+                    const itemRows = [];
+
                     // 遍歷該系列下各個有種植的作物
                     catCrops.forEach(c => {
                         const item = statsMap[c.short];
@@ -1863,21 +1904,19 @@
                         itemTr.className = 'c-stat-item-row';
                         
                         const itemCellsHtml = types.map(t => `<td data-type="${t}">${formatNum(item[t], '-')}</td>`).join('');
-
-                        // 若為錯誤/舊作物，顯示名稱時掛上紅字標籤
                         const nameClass = isErrorCat ? 't-錯誤' : `t-${currentCat}`;
 
                         itemTr.innerHTML = `   
                             <td class="${nameClass} c-stat-text-left" style="font-weight:bold;">${item.name}</td>
                             ${itemCellsHtml}
-                            <td class="c-stat-bg-sub">${itemSum.toLocaleString()}</td>
-                            <td class="c-stat-bg-item-fruit">${item.fruitSum.toLocaleString()}</td>
+                            <td class="c-stat-bg-total">${itemSum.toLocaleString()}</td>
+                            <td class="c-stat-bg-fruit">${item.fruitSum.toLocaleString()}</td>
                         `;
                         
                         itemTr.addEventListener('mouseenter', () => highlightCropsOnMap(c.short));
                         itemTr.addEventListener('mouseleave', () => clearMapCropHighlight());
 
-                        statsBody.appendChild(itemTr);
+                        itemRows.push(itemTr);
                     });
 
                     const catSubCellsHtml = types.map(t => `<td data-type="${t}">${formatNum(catSubTotals[t], '-')}</td>`).join('');
@@ -1888,10 +1927,11 @@
                     catSumTr.innerHTML = `
                         <td class="c-stat-text-left">系列小計</td>
                         ${catSubCellsHtml}
-                        <td>${catSumSum.toLocaleString()}</td>
-                        <td class="c-stat-text-danger">${catSubTotals.fruitSum.toLocaleString()}</td>
+                        <td class="c-stat-bg-total">${catSumSum.toLocaleString()}</td>
+                        <td class="c-stat-bg-fruit">${catSubTotals.fruitSum.toLocaleString()}</td>
                     `;
                     statsBody.appendChild(catSumTr);
+                    itemRows.forEach(row => statsBody.appendChild(row));
                 }
             });
         }
